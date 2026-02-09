@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Only For You</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    height:100vh;overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:
+      linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.9)),
+      url("https://images.unsplash.com/photo-1518893494013-481c1d8ed3fd");
+    background-size:cover;background-position:center;
+    display:flex;justify-content:center;align-items:center;
+    color:white;animation:heartbeat 4s infinite;
+}
+@keyframes heartbeat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.01)}
+}
+
+/* Lock */
+.lock{
+    position:absolute;inset:0;
+    background:rgba(0,0,0,.95);
+    display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    z-index:10;
+}
+.lock input{
+    padding:12px;border-radius:25px;border:none;
+    width:240px;text-align:center;font-size:16px;
+}
+.lock button{
+    margin-top:15px;padding:10px 30px;
+    border:none;border-radius:25px;
+    background:#ff4d6d;color:white;font-size:16px;
+}
+#countdown{
+    margin-top:20px;font-size:42px;
+    color:#ff4d6d;display:none;
+}
+
+/* Card */
+.card{
+    background:rgba(0,0,0,.65);
+    padding:35px;border-radius:22px;
+    max-width:440px;text-align:center;
+    box-shadow:0 0 55px rgba(255,77,109,.85);
+    opacity:0;transform:scale(.9);
+    transition:1s ease;
+}
+.card.show{opacity:1;transform:scale(1)}
+
+.name{
+    font-size:32px;color:#ff4d6d;margin-bottom:15px;
+}
+
+/* Whisper lines */
+.line{
+    opacity:0;
+    animation:whisper 1.8s ease forwards;
+}
+.line:nth-child(1){animation-delay:1s}
+.line:nth-child(2){animation-delay:3s}
+.line:nth-child(3){animation-delay:5s}
+.line:nth-child(4){animation-delay:7s}
+.line:nth-child(5){animation-delay:9s}
+.line:nth-child(6){animation-delay:11s}
+
+@keyframes whisper{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+button.magic{
+    margin-top:25px;
+    padding:12px 32px;
+    border:none;border-radius:30px;
+    background:#ff4d6d;color:white;
+    font-size:16px;
+    box-shadow:0 0 25px rgba(255,77,109,.9);
+}
+
+/* Roses */
+.rose{
+    position:absolute;top:-50px;
+    font-size:26px;opacity:.6;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* Hearts */
+.heart{
+    position:absolute;font-size:18px;
+    animation:float 2s ease-out forwards;
+}
+@keyframes float{
+    to{transform:translateY(-120px);opacity:0}
+}
+
+/* Fireworks */
+.firework{
+    position:absolute;width:6px;height:6px;
+    background:#ff4d6d;border-radius:50%;
+    animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+    to{transform:translate(var(--x),var(--y));opacity:0}
+}
+
+/* Ending */
+.end{
+    position:absolute;inset:0;
+    background:rgba(0,0,0,.92);
+    display:none;justify-content:center;
+    align-items:center;text-align:center;
+    font-size:24px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-love-463.mp3">
+</audio>
+
+<div class="lock" id="lock">
+    <h2>🔐 Private Love</h2>
+    <input id="pass" placeholder="Enter secret password">
+    <button onclick="unlock()">Unlock ❤️</button>
+    <div id="countdown">5</div>
+</div>
+
+<div class="card" id="card">
+    <div class="name" id="typing"></div>
+
+    <div class="caption">
+        <div class="line">Happy Chocolate Day, my sweetest Humaira Akhi 💖🍫</div><br>
+        <div class="line">Just like rich chocolate melts slowly, your love melts my heart every single day, baby.</div><br>
+        <div class="line">Being with you feels warm, sweet, and dangerously addictive. I don’t need any candy today…</div><br>
+        <div class="line">Because your hugs are warmer, your kisses are softer, and your smile is sweeter than anything 💋❤️</div><br>
+        <div class="line">One gentle touch from you, and I forget everything else. You’re my sweetest temptation.</div><br>
+        <div class="line"><b>Happy Chocolate Day, my beautiful, irresistible love 🔥🍫💞</b></div>
+    </div>
+
+    <button class="magic" onclick="celebrate()">Feel the Love ✨</button>
+</div>
+
+<div class="end" id="end">
+    This page exists only for you, Humaira 💖<br><br>
+    <i>Forever mine.</i>
+</div>
+
+<script>
+/* Unlock */
+function unlock(){
+    if(pass.value==="Kiss Me"){
+        let c=5;
+        countdown.style.display="block";
+        const t=setInterval(()=>{
+            countdown.innerText=c--;
+            if(c<0){
+                clearInterval(t);
+                lock.style.display="none";
+                card.classList.add("show");
+                typing();
+                fadeMusic();
+            }
+        },1000);
+    }
+}
+
+/* Typing */
+const text="Humaira Akhi 💖";
+let i=0;
+const typingDiv=document.getElementById("typing");
+function typing(){
+    if(i<text.length){
+        typingDiv.innerHTML+=text[i++];
+        setTimeout(typing,140);
+    }
+}
+
+/* Roses */
+for(let i=0;i<25;i++){
+    let r=document.createElement("div");
+    r.className="rose";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDuration=8+Math.random()*6+"s";
+    document.body.appendChild(r);
+}
+
+/* Hearts */
+document.addEventListener("click",e=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=e.clientX+"px";
+    h.style.top=e.clientY+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2000);
+});
+
+/* Kiss */
+document.addEventListener("click",e=>{
+    let k=document.createElement("div");
+    k.innerHTML="💋";
+    k.style.position="absolute";
+    k.style.left=e.clientX+"px";
+    k.style.top=e.clientY+"px";
+    k.style.transition="2s";
+    document.body.appendChild(k);
+    setTimeout(()=>{
+        k.style.top=(e.clientY-120)+"px";
+        k.style.opacity="0";
+    },10);
+    setTimeout(()=>k.remove(),2000);
+});
+
+/* Music */
+function fadeMusic(){
+    music.volume=0;
+    music.play();
+    let v=0;
+    const f=setInterval(()=>{
+        v+=0.05;music.volume=v;
+        if(v>=1)clearInterval(f);
+    },200);
+}
+
+/* Fireworks */
+function celebrate(){
+    for(let i=0;i<45;i++){
+        let f=document.createElement("div");
+        f.className="firework";
+        f.style.left="50%";
+        f.style.top="50%";
+        f.style.setProperty("--x",(Math.random()*400-200)+"px");
+        f.style.setProperty("--y",(Math.random()*400-200)+"px");
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+    setTimeout(()=>end.style.display="flex",3000);
+}
+</script>
+
+</body>
+</html>
